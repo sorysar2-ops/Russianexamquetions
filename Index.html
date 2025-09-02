@@ -61,6 +61,36 @@
       font-size: 14px;
       color: #666;
     }
+    
+    /* New styles for the info section */
+    .info-section {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+    
+    .info-section h2 {
+      color: #004080;
+      margin-top: 0;
+    }
+    
+    .instructions {
+      background: #e8f4ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    
+    .instructions h3 {
+      margin-top: 0;
+      color: #004080;
+    }
+    
+    .instructions ul {
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
@@ -71,6 +101,23 @@
   </header>
 
   <div class="container">
+    <div class="info-section">
+      <h2>Welcome to the Russian Language Test Practice</h2>
+      <p>This portal provides access to practice questions for the Russian language test for migrant workers. Select a question set below to begin practicing.</p>
+      
+      <div class="instructions">
+        <h3>How to Use This Portal:</h3>
+        <ul>
+          <li>Click on any question set button to view the questions</li>
+          <li>Each question set contains 10-12 practice questions</li>
+          <li>Correct answers are highlighted in green</li>
+          <li>Use your browser's back button to return to this page</li>
+        </ul>
+      </div>
+      
+      <p>Your GitHub Pages URL: <code>https://sorysar2-ops.github.io/Russianexamquetions/</code></p>
+    </div>
+    
     <h2>Select a Question Set Below:</h2>
     <div class="button-grid" id="buttonContainer">
       <!-- Buttons will be injected here -->
@@ -89,10 +136,12 @@
       { number: '3-4', file: 'Que3-4.html' },
     ];
 
+    // Add buttons for questions 5-22
     for (let i = 5; i <= 22; i++) {
       pages.push({ number: `${i}`, file: `Que${i}.html` });
     }
 
+    // Create and append buttons
     pages.forEach(page => {
       const button = document.createElement('button');
       button.className = 'question-btn';
