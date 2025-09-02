@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Russian Language Test - Question Navigation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f0f4f8;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .question-btn {
+      padding: 15px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+    }
+
+    .question-btn:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Russian Language Test Navigation Portal</h1>
+    <p>For Migrant Workers – Question-Based Practice</p>
+  </header>
+
+  <div class="container">
+    <h2>Select a Question Set Below:</h2>
+    <div class="button-grid" id="buttonContainer">
+      <!-- Buttons will be injected here -->
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Language Support Initiative</p>
+    </footer>
+  </div>
+
+  <script>
+    const buttonContainer = document.getElementById("buttonContainer");
+
+    const pages = [
+      { number: '1-2', file: 'Que1-2.html' },
+      { number: '3-4', file: 'Que3-4.html' },
+    ];
+
+    for (let i = 5; i <= 22; i++) {
+      pages.push({ number: `${i}`, file: `Que${i}.html` });
+    }
+
+    pages.forEach(page => {
+      const button = document.createElement('button');
+      button.className = 'question-btn';
+      button.textContent = `Question ${page.number}`;
+      button.onclick = () => {
+        window.location.href = page.file;
+      };
+      buttonContainer.appendChild(button);
+    });
+  </script>
+
+</body>
+</html>
